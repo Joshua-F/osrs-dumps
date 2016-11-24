@@ -1,0 +1,12 @@
+// 1502
+[clientscript,notifications_dropvalue_waiting](component $component0, int $int1, int $int2)
+if (clientclock < $int2) {
+    return;
+}
+if (%varclient_5 = 7) {
+    if_setontimer("notifications_dropvalue_waiting($component0, $int1, calc(clientclock + 100))", $component0);
+    return;
+}
+if (cc_find($component0, $int1) = true) {
+    ~notifications_dropvalue_redraw($component0);
+}
