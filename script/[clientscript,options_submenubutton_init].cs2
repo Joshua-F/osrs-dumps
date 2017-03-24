@@ -1,5 +1,5 @@
-// 114
-[clientscript,options_advancedgfx_init](component $component0)
+// 195
+[clientscript,options_submenubutton_init](component $component0, string $string0)
 cc_deleteall($component0);
 def_int $int1 = ~options_button_off($component0, 0);
 cc_create($component0, ^iftype_text, $int1);
@@ -9,7 +9,9 @@ cc_settextfont(p12_full);
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
 cc_settextshadow(true);
 cc_setcolour(0xff981f);
-cc_settext("Advanced options");
+cc_settext($string0);
+if_setop(1, "Configure", $component0);
+if_setopbase("<col=ff9040><$string0></col>", $component0);
+if_setonop("opsound(event_op, 2)", $component0);
 if_setonmouseover("cc_colour_swapper(event_com, cc_getid, ^white)", $component0);
 if_setonmouseleave("cc_colour_swapper(event_com, cc_getid, 0xff981f)", $component0);
-if_setonop("opsound(event_op, 2)", $component0);
