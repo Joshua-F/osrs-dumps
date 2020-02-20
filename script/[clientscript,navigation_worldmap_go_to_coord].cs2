@@ -1,0 +1,11 @@
+// 3331
+[clientscript,navigation_worldmap_go_to_coord](component $component0, coord $coord1, mapelement $mapelement2)
+if ($coord1 = null | worldmap_isloaded = false) {
+    return;
+}
+def_wma $wma3 = worldmap_getmap($coord1);
+if ($wma3 ! worldmap_getcurrentmap) {
+    worldmap_setmap($wma3);
+}
+if_sethide(false, $component0);
+if_setontimer("navigation_worldmap_go_to_coord_timer($component0, $coord1, $mapelement2, 0)", $component0);
