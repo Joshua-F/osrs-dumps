@@ -1,11 +1,13 @@
 // 3149
-[clientscript,target_system_bountytime_tickdown](int $int0, int $int1, component $component2)
+[clientscript,target_system_bountytime_tickdown](int $int0, int $int1, component $component2, component $component3, component $component4)
 if (clientclock < $int0) {
     return;
 }
-~target_system_bountytime_write($int1, $component2);
-if ($int1 > 0) {
-    if_setontimer("target_system_bountytime_tickdown(calc($int0 + 50), calc($int1 - 1), $component2)", $component2);
+~target_system_bountytime_write($int1, $component3);
+if ($int1 > -2) {
+    if_setontimer("target_system_bountytime_tickdown(calc($int0 + 50), calc($int1 - 1), $component2, $component3, $component4)", $component2);
 } else {
+    if_sethide(true, $component4);
+    if_sethide(true, $component3);
     if_setontimer(null, $component2);
 }
