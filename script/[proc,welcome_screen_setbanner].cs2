@@ -1,9 +1,5 @@
-// 3092
-[clientscript,motw_setbanner](graphic $graphic0, int $int1, string $string0)
-if ($int1 = 0) {
-    ~motw_setbanner_default($graphic0, $string0);
-    return;
-}
+// 6558
+[proc,welcome_screen_setbanner]
 if_setop(1, "", interface_378:com_86);
 if_setgraphic(null, interface_378:com_89);
 cc_deleteall(interface_378:com_93);
@@ -12,9 +8,10 @@ if_sethide(false, interface_378:com_91);
 cc_create(interface_378:com_90, ^iftype_crmview, 0);
 cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
 cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
-def_int $int2 = 1;
-def_string $string1 = ~crm_braze_endpoint_link($int2);
-cc_crmview_init($string1);
+def_int $int0 = 1;
+def_string $string0 = ~crm_braze_endpoint_link($int0);
+cc_crmview_init($string0);
 cc_crmview_settextfont(0, b12_full);
 cc_crmview_settextfont(1, p11_full);
-cc_crmview_setonupdated("motw_setbanner_crm_response($graphic0, $string0)");
+~welcome_screen_setbanner_crm_servertargets;
+cc_crmview_setonupdated("welcome_screen_setbanner_crm_response");
