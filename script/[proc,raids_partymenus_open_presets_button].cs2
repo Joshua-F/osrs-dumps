@@ -1,0 +1,15 @@
+// 350
+[proc,raids_partymenus_open_presets_button](component $component0, string $string0, component $component1, string $string1, int $int2, int $int3, int $int4, int $int5)
+if (%varclient_1086 = 1) {
+    ~raids_partymenus_setbutton($component0, $string0, true, 0);
+    if_setonmouserepeat(null, $component0);
+    if_setonmouseleave(null, $component0);
+} else {
+    ~raids_partymenus_setbutton($component0, $string0, false, 0);
+    if (~on_mobile = false) {
+        if_setonmouserepeat("raids_partymenus_setbutton(event_com, $string0, true)", $component0);
+    }
+    if_setonmouseleave("raids_partymenus_setbutton(event_com, $string0, false)", $component0);
+}
+if_setonop("raids_partymenus_open_presets_button_click(event_op, $component0, $string0, $component1, $string1, $int2, $int3, $int4, $int5)", $component0);
+if_setop(1, removetags($string0), $component0);
