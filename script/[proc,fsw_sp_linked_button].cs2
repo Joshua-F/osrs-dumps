@@ -1,0 +1,56 @@
+// 6873
+[proc,fsw_sp_linked_button](component $component0, string $string0, string $string1, int $rgb1, int $int2, int $int3)
+def_int $int4 = 7829367;
+def_int $int5 = 0;
+.cc_create($component0, ^iftype_rectangle, $int5);
+$int5 = calc($int5 + 1);
+.cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+.cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
+.cc_setfill(true);
+.cc_setcolour(^white);
+.cc_settrans(255);
+if ($int3 = 0) {
+    .cc_setonmouserepeat("$fsw_sp_button_hover($component0, .cc_getid, $rgb1)");
+    .cc_setonmouseleave("$fsw_sp_button_nohover($component0, .cc_getid)");
+    switch_int ($int2) {
+        case 1 :
+            .cc_setonop("$fsw_points_back($component0, .cc_getid)");
+        case 2 :
+            .cc_setonop("$fsw_points_about($component0, .cc_getid)");
+        case 3 :
+            .cc_setonop("$fsw_points_boss($component0, .cc_getid)");
+        case 4 :
+            .cc_setonop("$fsw_optout_back");
+        case 5 :
+            .cc_setonop("$fsw_optout_select_optout");
+        case 6 :
+            .cc_setonop("$fsw_optout_select_cancel");
+        case default :
+            .cc_setonop("$fsw_sp_button_click($component0, .cc_getid)");
+    }
+    .cc_setop(1, "<$string0> <col=ff981f><$string1></col>");
+}
+if ($int3 = 0) {
+    $int5 = ~rounded_panel_draw_border($component0, $int5, 0, 0, if_getwidth($component0), if_getheight($component0), struct_3712, 16750623);
+} else {
+    $int5 = ~rounded_panel_draw_border($component0, $int5, 0, 0, if_getwidth($component0), if_getheight($component0), struct_3712, $int4);
+}
+cc_create($component0, ^iftype_rectangle, $int5);
+$int5 = calc($int5 + 1);
+cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
+cc_setfill(true);
+cc_setcolour(^black);
+cc_settrans(235);
+cc_create($component0, ^iftype_text, $int5);
+cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_settextfont(p11_full);
+if ($int3 = 0) {
+    cc_setcolour(^white);
+} else {
+    cc_setcolour($int4);
+}
+cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+cc_settextshadow(true);
+cc_settext($string1);
