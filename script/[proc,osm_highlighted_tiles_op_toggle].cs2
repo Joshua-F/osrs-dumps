@@ -1,0 +1,16 @@
+// 7585
+[proc,osm_highlighted_tiles_op_toggle]
+if (~on_enhanced_mobile = false) {
+    return;
+}
+if (%varclient_1214 = 1) {
+    %varclient_1214 = 0;
+    mes("Tile highlighting disabled!");
+} else {
+    %varclient_1214 = 1;
+    mes("Tile highlighting enabled!");
+}
+if (%varclient_1214 = 1 & %varclient_1215 = 1) {
+    ~osm_show_highlighted_tiles_set(0);
+}
+~osm_highlighted_tiles_op_update;
