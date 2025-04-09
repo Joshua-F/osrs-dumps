@@ -1,16 +1,16 @@
 // 7104
-[clientscript,textfield_csv_modal_submit](component $component0, component $component1, int $int2)
-def_string $string0 = null;
-if (cc_find($component1, $int2) = true) {
-    $string0 = removetags(cc_gettext);
+[clientscript,textfield_csv_modal_submit](component $component0, component $component1, int $int)
+def_string $string = null;
+if (cc_find($component1, $int) = true) {
+    $string = removetags(cc_gettext);
 }
-switch_int (%varplayerbit_9657) {
+switch_int (%settings_selected_setting) {
     case 345 :
-        ~loottracker_ignorelist_items_from_csv_string($string0);
+        ~loottracker_ignorelist_items_from_csv_string($string);
         ~loottracker_ui_redraw_display_full;
     case 349 :
-        ~loottracker_ignorelist_sources_from_csv_string($string0);
+        ~loottracker_ignorelist_sources_from_csv_string($string);
         ~loottracker_ui_redraw_display_full;
     case default :
 }
-~popupintoverlay_selection(1, interface_82:com_1, interface_82:com_2, interface_82:com_3, $component0);
+~popupintoverlay_selection(1, textfield_csv:clamp, textfield_csv:fader, textfield_csv:window, $component0);
