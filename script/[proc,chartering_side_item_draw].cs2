@@ -1,9 +1,9 @@
 // 7336
-[proc,chartering_side_item_draw](dbrow $dbrow, int $int1, int $int2, int $int3, intarray $intarray0)(int, int)
+[proc,chartering_side_item_draw](dbrow $dbrow, int $int1, int $int2, int $int3, intarray $intarray)(int, int)
 def_component $list_content = chartering_menu_side:list_content;
 def_string $string = db_getfield($dbrow, chartering_destination_data:chartering_destination_name, 0);
-def_int $int6 = db_getfield($dbrow, chartering_destination_data:chartering_destination_id, 0);
-if (testbit($int3, $int6) = ^true) {
+def_int $int5 = db_getfield($dbrow, chartering_destination_data:chartering_destination_id, 0);
+if (testbit($int3, $int5) = ^true) {
     cc_create($list_content, ^iftype_rectangle, $int1);
     cc_sethide(true);
     $int1 = calc($int1 + 1);
@@ -20,7 +20,7 @@ cc_setonmouseover("chartering_hover(db_getfield($dbrow, chartering_destination_d
 cc_setonmouseleave("chartering_hover(db_getfield($dbrow, chartering_destination_data:chartering_destination_id, 0), false)");
 cc_setonop("opsound(event_op, 2)");
 $int1 = calc($int1 + 1);
-$intarray0($int2) = $int1;
+$intarray($int2) = $int1;
 cc_create($list_content, ^iftype_text, $int1);
 cc_setposition(4, calc($int2 * 20), ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize(calc(4 * 2), 20, ^setsize_minus, ^setsize_abs);
