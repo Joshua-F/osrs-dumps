@@ -1,0 +1,12 @@
+// 8284
+[proc,event_is_league_relic_active](struct $struct)(boolean)
+def_int $int1 = -1;
+def_int $int2 = -1;
+$int1, $int2 = ~event_league_relic_to_varp_bit_ref($struct, %event_league_relics);
+if ($int1 = -1) {
+    return(false);
+}
+if (~event_get_relic_varp_bit($int1, $int2) = ^true) {
+    return(true);
+}
+return(false);

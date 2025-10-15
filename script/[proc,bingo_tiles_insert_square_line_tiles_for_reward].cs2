@@ -1,0 +1,13 @@
+// 8269
+[proc,bingo_tiles_insert_square_line_tiles_for_reward](intarray $intarray, int $int0, int $int1)
+if ($int1 < 0 | ~bingo_get_num_line_rewards_per_square($int0) <= $int1) {
+    return;
+}
+def_int $int2 = calc($int1 / $int0);
+if ($int2 = 0) {
+    ~bingo_tiles_insert_square_line_tiles($intarray, $int0, $int2, $int1);
+} else if ($int2 = 1) {
+    ~bingo_tiles_insert_square_line_tiles($intarray, $int0, $int2, calc($int1 - $int0));
+} else {
+    ~bingo_tiles_insert_square_line_tiles($intarray, $int0, $int2, calc($int1 % $int0));
+}
