@@ -1,0 +1,9 @@
+// 9099
+[proc,sailing_get_sea_by_id](int $int0)(dbrow)
+def_int $int1 = db_find(sailing_sea:unique_id, $int0);
+if ($int1 = 0) {
+    ~gs2_error("Sailing: No sea found with ID <tostring($int0)>.");
+} else if ($int1 > 1) {
+    ~gs2_error("Sailing: <tostring($int1)> seas found with ID <tostring($int0)>.");
+}
+return(db_findnext);
