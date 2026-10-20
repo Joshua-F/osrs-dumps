@@ -1,0 +1,16 @@
+// 10144
+[proc,tfa_stats_format_time_clientcycles](int $int0, int $int1, int $int2)(string)
+if ($int0 >= $int1 & $int2 = 1) {
+    return("Too Long");
+}
+$int0 = min($int0, $int1);
+def_int $int3 = calc($int0 / 50);
+def_int $int4 = calc($int0 / (50 / 10));
+if (%option_precise_timing = 0) {
+    return(~time_convert_from_seconds($int3, %option_separate_hours));
+}
+def_string $string = ~time_convert_from_milliseconds($int4, %option_separate_hours);
+if ($int0 >= $int1) {
+    $string = "> <$string>";
+}
+return($string);
