@@ -1,5 +1,5 @@
 // 8323
-[proc,array_dropdown_input_draw_list](component $component0, component $component1, component $component2, component $component3, int $int4, int $int5, stringarray $stringarray)
+[proc,array_dropdown_input_draw_list](component $component0, component $component1, component $component2, component $component3, stringarray $stringarray, int $int4, int $int5, string $string1)
 def_component $component6 = if_getlayer($component0);
 def_int $int7 = 14;
 if (~on_mobile = true) {
@@ -54,7 +54,7 @@ def_int $int17 = 0;
 def_int $int18 = 0;
 def_int $int19 = if_getwidth($component1);
 if (~on_mobile = true & calc($int7 * array_size($stringarray)) > if_getheight($component1)) {
-    if_setsize(calc(if_getwidth($component0) * 2), calc($int9 + $int14 - 1), ^setsize_abs, ^setsize_abs, $component0);
+    if_setsize(if_getwidth($component3), calc($int9 + $int14 - 1), ^setsize_abs, ^setsize_abs, $component0);
 }
 ~create_graphic($component1, $int18, tradebacking, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, true);
 $int18 = calc($int18 + 1);
@@ -62,13 +62,14 @@ $int17 = ~thinbox_specific($component0, $int17, 0, $int16, if_getwidth($componen
 def_int $int20 = 0;
 def_int $int21 = 0;
 def_int $int22 = 0;
+def_string $string2 = "";
 while ($int22 < array_size($stringarray)) {
-    $int18, $int21 = ~dropdown_input_draw_list_item($component1, $int18, $int20, $int21, $int19, $stringarray($int22), $int4, $int7, $int11);
-    $int22 = calc($int22 + 1);
-    if (~on_mobile = true & calc($int21 + $int7) > if_getheight($component1)) {
-        $int20 = calc($int20 + $int19);
-        $int21 = 0;
+    $string2 = $stringarray($int22);
+    if (string_length($string2) = 0) {
+        $string2 = $string1;
     }
+    $int18, $int21 = ~dropdown_input_draw_list_item($component1, $int18, $int20, $int21, $int19, $string2, $int4, $int7, $int11);
+    $int22 = calc($int22 + 1);
 }
 if (~on_mobile = true) {
     if_setonclick("comp_sethide(true, $component6)", $component6);
@@ -90,19 +91,9 @@ cc_setonop("comp_sethide(true, $component0)");
 $int17 = calc($int17 + 1);
 def_int $int23 = calc((if_getheight($component3) - 16) / 2);
 if ($int15 = 1) {
-    if (~on_mobile = true) {
-        ~create_graphic($component0, $int17, tradebacking, calc($int19 - if_getheight($component3) + (if_getheight($component3) - 16) / 2), $int23, ^setpos_abs_left, ^setpos_abs_top, 16, 16, ^setsize_abs, ^setsize_abs, true);
-        $int17 = calc($int17 + 1);
-        ~create_graphic($component0, $int17, "scrollbar_v2,0", calc($int19 - if_getheight($component3) + (if_getheight($component3) - 16) / 2), $int23, ^setpos_abs_left, ^setpos_abs_top, 16, 16, ^setsize_abs, ^setsize_abs, true);
-    } else {
-        ~create_graphic($component0, $int17, tradebacking, $int23, $int23, ^setpos_abs_right, ^setpos_abs_top, 16, 16, ^setsize_abs, ^setsize_abs, true);
-        $int17 = calc($int17 + 1);
-        ~create_graphic($component0, $int17, "scrollbar_v2,0", $int23, $int23, ^setpos_abs_right, ^setpos_abs_top, 16, 16, ^setsize_abs, ^setsize_abs, true);
-    }
-} else if (~on_mobile = true) {
-    ~create_graphic($component0, $int17, tradebacking, calc($int19 - if_getheight($component3) + (if_getheight($component3) - 16) / 2), $int23, ^setpos_abs_left, ^setpos_abs_bottom, 16, 16, ^setsize_abs, ^setsize_abs, true);
+    ~create_graphic($component0, $int17, tradebacking, $int23, $int23, ^setpos_abs_right, ^setpos_abs_top, 16, 16, ^setsize_abs, ^setsize_abs, true);
     $int17 = calc($int17 + 1);
-    ~create_graphic($component0, $int17, "scrollbar_v2,0", calc($int19 - if_getheight($component3) + (if_getheight($component3) - 16) / 2), $int23, ^setpos_abs_left, ^setpos_abs_bottom, 16, 16, ^setsize_abs, ^setsize_abs, true);
+    ~create_graphic($component0, $int17, "scrollbar_v2,0", $int23, $int23, ^setpos_abs_right, ^setpos_abs_top, 16, 16, ^setsize_abs, ^setsize_abs, true);
 } else {
     ~create_graphic($component0, $int17, tradebacking, $int23, $int23, ^setpos_abs_right, ^setpos_abs_bottom, 16, 16, ^setsize_abs, ^setsize_abs, true);
     $int17 = calc($int17 + 1);

@@ -1,12 +1,23 @@
 // 8229
-[proc,toplevel_floater_resize_content](int $int, component $component)
-switch_int ($int) {
+[proc,toplevel_floater_resize_content](int $int0, int $int1, component $component)(boolean)
+switch_int ($int1) {
     case 0 :
-        ~cr_module_ui_on_cr_resized;
+        if ($int0 = 1) {
+            ~cr_module_ui_on_cr_resized;
+        }
     case 1 :
-        ~bingo_floater_resized($component);
+        if ($int0 = 1) {
+            ~bingo_floater_resized($component);
+        }
     case 2 :
-        ~ballot_reflow(-1);
+        if ($int0 = 1) {
+            ~ballot_reflow(-1);
+        }
     case 3 :
-        ~talent_tree_resized;
+        if ($int0 = 1) {
+            ~talent_tree_resized;
+        }
+    case 4 :
+        return(false);
 }
+return(true);
