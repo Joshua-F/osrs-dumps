@@ -1,0 +1,24 @@
+// 5046
+[proc,long_add](long $long0, long $long1)(long)
+if ($long1 = 0) {
+    return($long0);
+}
+if ($long0 = 0) {
+    return($long1);
+}
+if ($long1 > 0) {
+    if ($long0 = 9223372036854775807) {
+        return(9223372036854775807);
+    }
+    if ($long0 > 0 & calc(9223372036854775807 - $long0) < $long1) {
+        return(9223372036854775807);
+    }
+} else {
+    if ($long0 = -9223372036854775808) {
+        return(-9223372036854775808);
+    }
+    if ($long0 < 0 & calc(-9223372036854775808 - $long0) > $long1) {
+        return(-9223372036854775808);
+    }
+}
+return(calc($long0 + $long1));

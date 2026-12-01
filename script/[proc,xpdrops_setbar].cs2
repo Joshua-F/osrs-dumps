@@ -19,8 +19,8 @@ if (%xpdrops_progress_type = 31) {
 }
 def_boolean $boolean9 = false;
 def_string $string0 = ",";
-def_string $string1 = "";
-def_string $string2 = "";
+def_stringarray $stringarray1 = array_create(string, 0, -1);
+def_stringarray $stringarray2 = array_create(string, 0, -1);
 def_string $string3 = "";
 def_int $int10 = 0;
 def_int $int11 = 0;
@@ -41,29 +41,33 @@ if ($stat7 ! null) {
         if ($int15 >= 0) {
             $string3 = "<int_0=$int15><int_0:spacer>";
             if_settext("+<$string3>", $component2);
-            $string1 = "<enum(stat, string, enum_680, $stat7)> tracker:|Tracking from:|Total XP:";
-            $string2 = "<$string3><int_0=$int10><int_1=$int12>|<int_0:spacer>|<int_1:spacer>";
+            array_push($stringarray1, "<enum(stat, string, enum_680, $stat7)> tracker:");
+            array_push($stringarray2, $string3);
+            array_push($stringarray1, "Tracking from:");
+            array_push($stringarray2, "<int_1=$int10><int_1:spacer>");
+            array_push($stringarray1, "Total XP:");
+            array_push($stringarray2, "<int_2=$int12><int_2:spacer>");
         } else {
             if_settext("N/A", $component2);
-            $string1 = "Your <enum(stat, string, enum_680, $stat7)> tracker is invalid.<br>Set a lower starting point.";
+            array_push($stringarray1, "Your <enum(stat, string, enum_680, $stat7)> tracker is invalid.<br>Set a lower starting point.");
         }
     } else {
         $string3 = "<int_0=$int12><int_0:spacer>";
         if_settext($string3, $component2);
         $int13 = stat_base($stat7);
+        array_push($stringarray1, "<enum(stat, string, enum_680, $stat7)> XP:");
+        array_push($stringarray2, $string3);
         if ($int13 < 99) {
             $int14 = enum(int, int, enum_256, calc($int13 + 1));
-            $string1 = "<enum(stat, string, enum_680, $stat7)> XP:|@ttip_list@Next level:</col>|Remaining:";
-            $string2 = "<$string3><int_0=$int14><int_1=calc($int14 - $int12)>|@ttip_list@<int_0:spacer></col>|<int_1:spacer>";
-        } else {
-            $string1 = "<enum(stat, string, enum_680, $stat7)> XP:";
-            $string2 = $string3;
+            array_push($stringarray1, "@ttip_list@Next level:</col>");
+            array_push($stringarray2, "<int_1=$int14>@ttip_list@<int_1:spacer></col>");
+            array_push($stringarray1, "Remaining:");
+            array_push($stringarray2, "<int_2=calc($int14 - $int12)><int_2:spacer>");
         }
     }
 } else if (%xpdrops_counter_type = 30) {
     if_setgraphic(null, $component1);
     if_settext("", $component2);
-    $string1, $string2 = "", "";
     ~deltooltip_action($component6);
 } else {
     $boolean9 = true;
@@ -75,34 +79,42 @@ if ($stat7 ! null) {
         if ($int18 > %xpdrops_total_start) {
             $string3 = "<long_0=calc((int_to_long($int18) - int_to_long(%xpdrops_total_start)) * 1000 + int_to_long($int15))><long_0:spacer>";
             if_settext("+<$string3>", $component2);
-            $string1 = "Total XP tracker:|Tracking from:|Total XP:";
+            array_push($stringarray1, "Total XP tracker:");
+            array_push($stringarray2, $string3);
+            array_push($stringarray1, "Tracking from:");
             if (%xpdrops_total_start > 0) {
-                $string2 = "<$string3><long_0=calc(int_to_long(%xpdrops_total_start) * 1000)>|<long_0:spacer>|<~stats_tostring_totalxp($int17, $int16)>";
+                array_push($stringarray2, "<long_1=calc(int_to_long(%xpdrops_total_start) * 1000)><long_1:spacer>");
             } else {
-                $string2 = "<$string3>|0|<~stats_tostring_totalxp($int17, $int16)>";
+                array_push($stringarray2, "0");
             }
+            array_push($stringarray1, "Total XP:");
+            array_push($stringarray2, "<long_2=~script5037($int17, $int16)><long_2:spacer>");
         } else if ($int18 = %xpdrops_total_start & $int15 >= 0) {
             $string3 = tostring($int15);
             if_settext("+<$string3>", $component2);
-            $string1 = "Total XP tracker:|Tracking from:|Total XP:";
+            array_push($stringarray1, "Total XP tracker:");
+            array_push($stringarray2, $string3);
+            array_push($stringarray1, "Tracking from:");
             if (%xpdrops_total_start > 0) {
-                $string2 = "<$string3><long_0=calc(int_to_long(%xpdrops_total_start) * 1000)>|<long_0:spacer>|<~stats_tostring_totalxp($int17, $int16)>";
+                array_push($stringarray2, "<long_0=calc(int_to_long(%xpdrops_total_start) * 1000)><long_0:spacer>");
             } else {
-                $string2 = "<$string3>|0|<~stats_tostring_totalxp($int17, $int16)>";
+                array_push($stringarray2, "0");
             }
+            array_push($stringarray1, "Total XP:");
+            array_push($stringarray2, "<long_1=~script5037($int17, $int16)><long_1:spacer>");
         } else {
             if_settext("N/A", $component2);
-            $string1 = "Your Total XP tracker is invalid.<br>Set a lower starting point.";
+            array_push($stringarray1, "Your Total XP tracker is invalid.<br>Set a lower starting point.");
         }
     } else {
-        $string3 = ~stats_tostring_totalxp($int17, $int16);
+        $string3 = "<long_0=~script5037($int17, $int16)><long_0:spacer>";
         if_settext($string3, $component2);
-        $string1 = "Total XP:";
-        $string2 = $string3;
+        array_push($stringarray1, "Total XP:");
+        array_push($stringarray2, $string3);
     }
 }
 def_component $component19 = if_getlayer($component2);
-~xp_drops_tooltip_setup($string2, $string1, $component6, $component19, $component0);
+~xp_drops_tooltip_setup(string_join($stringarray2, "|"), string_join($stringarray1, "|"), $component6, $component19, $component0);
 if (~on_mobile = true) {
     if_setnoclickthrough($boolean9, $component19);
 } else {
@@ -115,17 +127,25 @@ def_int $int23 = 0;
 def_int $int24 = 0;
 def_int $int25 = 0;
 def_int $int26 = 0;
+$stringarray1 = array_create(string, 0, -1);
+$stringarray2 = array_create(string, 0, -1);
 if ($stat8 ! null) {
     $boolean20 = true;
     $int12 = stat_visible_xp($stat8);
     $int10, $int11 = ~xpdrops_data_get($stat8);
     if ($int11 ! -1 & $int11 > $int10) {
         $int21 = ~xpdrops_setbar_progress($component4, $int10, $int12, $int11, 1);
-        $string1 = "<enum(stat, string, enum_680, $stat8)> goal|@ttip_list@Start:</col>|Current:|@ttip_list@End:</col>";
-        $string2 = "<int_0=$int10><int_1=$int12><int_2=$int11><~xpdrops_percentage_tostring($int21)>|@ttip_list@<int_0:spacer></col>|<int_1:spacer>|@ttip_list@<int_2:spacer></col>";
+        array_push($stringarray1, "<enum(stat, string, enum_680, $stat8)> goal");
+        array_push($stringarray2, ~xpdrops_percentage_tostring($int21));
+        array_push($stringarray1, "@ttip_list@Start:</col>");
+        array_push($stringarray2, "<int_0=$int10>@ttip_list@<int_0:spacer></col>");
+        array_push($stringarray1, "Current:");
+        array_push($stringarray2, "<int_1=$int12><int_1:spacer>");
+        array_push($stringarray1, "@ttip_list@End:</col>");
+        array_push($stringarray2, "<int_2=$int11>@ttip_list@<int_2:spacer></col>");
         if ($int12 < $int11) {
-            $string1 = append($string1, "|Remaining:");
-            $string2 = append($string2, "<int_0=calc($int11 - $int12)>|<int_0:spacer>");
+            array_push($stringarray1, "Remaining:");
+            array_push($stringarray2, "<int_3=calc($int11 - $int12)><int_3:spacer>");
         }
     } else {
         $int13 = stat_base($stat8);
@@ -136,11 +156,17 @@ if ($stat8 ! null) {
         $int14 = enum(int, int, enum_256, $int22);
         $int21 = ~xpdrops_setbar_progress($component4, enum(int, int, enum_256, $int13), $int12, $int14, 0);
         if ($int13 < 99) {
-            $string1 = "<enum(stat, string, enum_680, $stat8)>|Current XP:|@ttip_list@Next level:</col>|Remaining:";
-            $string2 = "<int_0=$int12><int_1=$int14><int_2=calc($int14 - $int12)><~xpdrops_percentage_tostring($int21)>|<int_0:spacer>|@ttip_list@<int_1:spacer></col>|<int_2:spacer>";
+            array_push($stringarray1, enum(stat, string, enum_680, $stat8));
+            array_push($stringarray2, ~xpdrops_percentage_tostring($int21));
+            array_push($stringarray1, "Current XP:");
+            array_push($stringarray2, "<int_0=$int12><int_0:spacer>");
+            array_push($stringarray1, "@ttip_list@Next level:</col>");
+            array_push($stringarray2, "<int_1=$int14>@ttip_list@<int_1:spacer></col>");
+            array_push($stringarray1, "Remaining:");
+            array_push($stringarray2, "<int_2=calc($int14 - $int12)><int_2:spacer>");
         } else {
-            $string1 = "<enum(stat, string, enum_680, $stat8)> XP:";
-            $string2 = "<int_0=$int12><int_0:spacer>";
+            array_push($stringarray1, "<enum(stat, string, enum_680, $stat8)> XP:");
+            array_push($stringarray2, "<int_0=$int12><int_0:spacer>");
         }
     }
 } else if (%xpdrops_progress_type = 30) {
@@ -167,26 +193,31 @@ if ($stat8 ! null) {
                 }
             }
         }
-        $string1 = "Total XP goal|@ttip_list@Start:</col>|Current:|@ttip_list@End:</col>";
+        array_push($stringarray1, "Total XP goal");
+        array_push($stringarray2, ~xpdrops_percentage_tostring($int21));
+        array_push($stringarray1, "@ttip_list@Start:</col>");
         if (%xpdrops_total_start > 0) {
-            $string2 = "<long_0=calc(int_to_long(%xpdrops_total_start) * 1000)><long_1=calc(int_to_long(%xpdrops_total_end) * 1000)><~xpdrops_percentage_tostring($int21)>|@ttip_list@<long_0:spacer></col>|<~stats_tostring_totalxp($int17, $int16)>|@ttip_list@<long_1:spacer></col>";
+            array_push($stringarray2, "<long_0=calc(int_to_long(%xpdrops_total_start) * 1000)>@ttip_list@<long_0:spacer></col>");
         } else {
-            $string2 = "<long_0=calc(int_to_long(%xpdrops_total_end) * 1000)><~xpdrops_percentage_tostring($int21)>|@ttip_list@0</col>|<~stats_tostring_totalxp($int17, $int16)>|@ttip_list@<long_0:spacer></col>";
+            array_push($stringarray2, "@ttip_list@0</col>");
         }
+        array_push($stringarray1, "Current:");
+        array_push($stringarray2, "<long_1=~script5037($int17, $int16)><long_1:spacer>");
+        array_push($stringarray1, "@ttip_list@End:</col>");
+        array_push($stringarray2, "<long_2=calc(int_to_long(%xpdrops_total_end) * 1000)>@ttip_list@<long_2:spacer></col>");
         if ($int23 > 0 | $int24 > 0) {
-            $string1 = append($string1, "|Remaining:");
-            $string2 = append($string2, "|<~stats_tostring_totalxp($int23, $int24)>");
+            array_push($stringarray1, "Remaining:");
+            array_push($stringarray2, "<long_3=~script5037($int23, $int24)><long_3:spacer>");
         }
     } else {
         if_setsize(0, 0, ^setsize_minus, ^setsize_minus, $component4);
         if_setcolour(0x606060, $component4);
-        $string1, $string2 = "Use the setup menu to set a Total XP goal.", "";
+        array_push($stringarray1, "Use the setup menu to set a Total XP goal.");
     }
 } else {
-    $string1, $string2 = "", "";
     ~deltooltip_action($component6);
 }
-~xp_drops_tooltip_setup($string2, $string1, $component6, $component3, $component0);
+~xp_drops_tooltip_setup(string_join($stringarray2, "|"), string_join($stringarray1, "|"), $component6, $component3, $component0);
 if (~on_mobile = true) {
     if_setnoclickthrough($boolean20, $component3);
 } else {

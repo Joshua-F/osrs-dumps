@@ -83,12 +83,12 @@ def_string $string = "";
 if ($int2 = 1 & $long1 > 0) {
     $long2 = long_max(0, calc($long0 - $long1));
     if ($long2 = 1) {
-        $string = "<col=ffb83f>1 coin</col><br><col=9f9f9f>(<tostring_spacer_long($long0, ",")> - <tostring_spacer_long($long1, ",")>)</col>";
+        $string = "<long_price=$long0><long_tax=$long1><col=ffb83f>1 coin</col><br><col=9f9f9f>(<long_price:spacer> - <long_tax:spacer>)</col>";
     } else {
-        $string = "<col=ffb83f><tostring_spacer_long($long2, ",")> coins</col><br><col=9f9f9f>(<tostring_spacer_long($long0, ",")> - <tostring_spacer_long($long1, ",")>)</col>";
+        $string = "<long_net=$long2><long_price=$long0><long_tax=$long1><col=ffb83f><long_net:spacer> coins</col><br><col=9f9f9f>(<long_price:spacer> - <long_tax:spacer>)</col>";
     }
     if ($int3 > 1) {
-        cc_settext("<$string><br>= <tostring_spacer_long(calc($long2 / int_to_long($int3)), ",")> each");
+        cc_settext("<$string><long_0=calc($long2 / int_to_long($int3))><br>= <long_0:spacer> each");
     } else {
         cc_settext($string);
     }
@@ -96,10 +96,10 @@ if ($int2 = 1 & $long1 > 0) {
     if ($long0 = 1) {
         $string = "<col=ffb83f>1 coin</col>";
     } else {
-        $string = "<col=ffb83f><tostring_spacer_long($long0, ",")> coins</col>";
+        $string = "<long_price=$long0><col=ffb83f><long_price:spacer)> coins</col>";
     }
     if ($int3 > 1) {
-        cc_settext("<$string><br>= <tostring_spacer_long(calc($long0 / int_to_long($int3)), ",")> each");
+        cc_settext("<$string><long_0=calc($long0 / int_to_long($int3))><br>= <long_0:spacer> each");
     } else {
         cc_settext($string);
     }

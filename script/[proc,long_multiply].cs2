@@ -1,0 +1,33 @@
+// 5047
+[proc,long_multiply](long $long0, long $long1)(long)
+if ($long0 = 0 | $long1 = 0) {
+    return(0);
+}
+if ($long1 = 1) {
+    return($long0);
+}
+if ($long0 = 1) {
+    return($long1);
+}
+if ($long1 > 0 & $long0 > 0) {
+    if (calc(9223372036854775807 / $long0) < $long1) {
+        return(9223372036854775807);
+    }
+} else if ($long1 < 0 & $long0 < 0) {
+    if ($long0 = -9223372036854775808 | $long1 = -9223372036854775808) {
+        return(9223372036854775807);
+    }
+    $long0 = calc(0 - $long0);
+    $long1 = calc(0 - $long1);
+    if (calc(9223372036854775807 / $long0) < $long1) {
+        return(9223372036854775807);
+    }
+} else {
+    if ($long1 > 0 & $long0 < calc(-9223372036854775808 / $long1)) {
+        return(-9223372036854775808);
+    }
+    if ($long0 > 0 & $long1 < calc(-9223372036854775808 / $long0)) {
+        return(-9223372036854775808);
+    }
+}
+return(calc($long0 * $long1));

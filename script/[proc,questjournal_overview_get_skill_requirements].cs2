@@ -2,7 +2,7 @@
 [proc,questjournal_overview_get_skill_requirements](string $string, dbrow $dbrow)(string)
 $string = ~questjournal_overview_list_extra_skill_requirements($string, $dbrow, 1);
 if (db_getfield($dbrow, quest:requirement_combat, 0) > 3) {
-    $string = "<$string><~questjournal_overview_combat_requirement(db_getfield($dbrow, quest:requirement_combat, 0))><br>";
+    $string = append($string, ~questjournal_overview_combat_requirement(db_getfield($dbrow, quest:requirement_combat, 0)));
 }
 def_stat $stat = null;
 def_int $int2 = -1;
@@ -14,7 +14,7 @@ while ($int4 < $int3) {
         $int2 = 1;
     }
     if ($stat ! null & $int2 > 1) {
-        $string = "<$string><~questjournal_overview_skill_requirement($stat, $int2)><br>";
+        $string = append($string, ~questjournal_overview_skill_requirement($stat, $int2));
     }
     $int4 = calc($int4 + 1);
 }

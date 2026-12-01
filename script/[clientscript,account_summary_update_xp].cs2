@@ -1,13 +1,9 @@
 // 3427
 [clientscript,account_summary_update_xp](component $component, int $int1, int $int2, int $int3, fontmetrics $fontmetrics)
-def_int $int5 = 0;
-def_int $int6 = 0;
-$int5, $int6 = ~stats_totalxp;
-def_int $int7 = 0;
-def_int $int8 = 0;
-$int7, $int8 = ~stats_totalpossiblexp;
-if ($int5 = $int7 & $int6 = $int8) {
-    ~account_summary_update_text($component, $int1, $int2, $int3, $fontmetrics, "Total XP: <col=0dc10d><~stats_tostring_totalxp($int5, $int6)></col>");
+def_long $long0 = ~stats_totalxp_long;
+def_long $long1 = ~stats_totalpossiblexp_long;
+if ($long0 >= $long1) {
+    ~account_summary_update_text($component, $int1, $int2, $int3, $fontmetrics, "<long_0=$long0>Total XP: <col=0dc10d><long_0:spacer></col>");
 } else {
-    ~account_summary_update_text($component, $int1, $int2, $int3, $fontmetrics, "Total XP: <col=0dc10d><~stats_tostring_totalxp($int5, $int6)></col>");
+    ~account_summary_update_text($component, $int1, $int2, $int3, $fontmetrics, "<long_0=$long0>Total XP: <col=0dc10d><long_0:spacer></col>");
 }
