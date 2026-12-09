@@ -1,0 +1,125 @@
+// 5055
+[proc,tutorial_displayname_draw](component $component0, component $component1, component $component2, component $component3, component $component4, component $component5, component $component6, component $component7, component $component8, component $component9, component $component10, component $component11, component $component12, component $component13, component $component14, component $component15, component $component16, component $component17, component $component18, int $int19, int $int20)
+def_int $int21 = max(1, if_getwidth($component0));
+def_int $int22 = max(1, if_getheight($component0));
+if ($int21 = $int19 & $int22 = $int20) {
+    return;
+}
+def_int $int23 = 0;
+if (~toplevel_getcomponents = enum_1132) {
+    $int23 = 1;
+}
+def_int $int24 = $int21;
+def_int $int25 = $int22;
+def_int $int26 = 1;
+def_int $int27 = 0;
+def_int $int28 = 0;
+def_int $int29 = 0;
+def_int $int30 = 0;
+if ($int23 = 1) {
+    $int27, $int28, $int29, $int30 = ~tutorial_displayname_padding($int24, $int25, 2);
+    if (calc($int24 - ($int27 + $int28)) >= 640 & calc($int25 - 40 - ($int29 + $int30)) >= 320) {
+        $int26 = 2;
+    }
+} else {
+    $int24 = min(480, max(1, calc($int24 - 16)));
+    $int25 = min(300, max(1, calc($int25 - 16)));
+}
+def_graphic $graphic31 = p12_full;
+def_graphic $graphic32 = b12_full;
+def_fontmetrics $fontmetrics = b12_full;
+if ($int26 = 2) {
+    $graphic31 = p24_full;
+    $graphic32 = b24_full;
+    $fontmetrics = b24_full;
+}
+$int27, $int28, $int29, $int30 = ~tutorial_displayname_padding($int24, $int25, $int26);
+def_int $int34 = calc(40 * $int26);
+def_int $int35 = calc(10 * $int26);
+def_int $int36 = max(1, calc($int24 - ($int27 + $int28)));
+def_int $int37 = 20;
+if ($int23 = 1) {
+    $int37 = 32;
+}
+def_int $int38 = calc($int37 + 4);
+def_int $int39 = max(2, calc($int25 - $int34 - ($int29 + $int30) - ($int37 + 3 * $int35 + $int38)));
+def_int $int40 = calc($int39 * 3 / 5);
+def_int $int41 = calc($int39 - $int40);
+if_setparam(param_2523, $fontmetrics, $component2, -1);
+if_setparam(param_2523, $fontmetrics, $component3, -1);
+if_setparam(param_2523, $fontmetrics, $component16, -1);
+if_setparam(param_2523, $fontmetrics, $component17, -1);
+if_setparam(param_2523, $fontmetrics, $component18, -1);
+def_int $int42 = calc(parawidth(if_gettext($component9), ^max_32bit_int, $fontmetrics) + 6 * $int26);
+def_int $int43 = calc(144 * $int26);
+if ($int23 = 1) {
+    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component1);
+    if_setsize(0, 0, ^setsize_minus, ^setsize_minus, $component1);
+} else {
+    if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre, $component1);
+    if_setsize($int24, $int25, ^setsize_abs, ^setsize_abs, $component1);
+}
+if_setposition(0, $int34, ^setpos_abs_left, ^setpos_abs_top, $component8);
+if_setsize(0, $int34, ^setsize_minus, ^setsize_minus, $component8);
+~tutorial_displayname_adjust_title($component7, $int26);
+def_int $int44 = max(1, calc($int36 - ($int43 + $int35)));
+def_int $int45 = calc(10 * $int26 + $int42);
+def_int $int46 = max(1, calc($int44 - ($int45 + 10 * $int26)));
+def_int $int47 = calc($int27 + ($int44 + $int35));
+if_setposition(calc($int27 - 1), calc($int29 - 1), ^setpos_abs_left, ^setpos_abs_top, $component6);
+if_setsize(calc($int44 + 2), calc($int37 + 2), ^setsize_abs, ^setsize_abs, $component6);
+if_setposition($int47, calc($int29 - 2), ^setpos_abs_left, ^setpos_abs_top, $component2);
+if_setsize($int43, calc($int37 + 4), ^setsize_abs, ^setsize_abs, $component2);
+if_setposition($int47, calc($int29 - 2), ^setpos_abs_left, ^setpos_abs_top, $component3);
+if_setsize($int43, calc($int37 + 4), ^setsize_abs, ^setsize_abs, $component3);
+if ($int23 = 1) {
+    if_setgraphic("ge_textbackdrop_tall,1", $component13);
+    if_setgraphic("ge_textbackdrop_tall,0", $component12);
+    if_setgraphic("ge_textbackdrop_tall,2", $component14);
+} else {
+    if_setgraphic("ge_textbackdrop,1", $component13);
+    if_setgraphic("ge_textbackdrop,0", $component12);
+    if_setgraphic("ge_textbackdrop,2", $component14);
+}
+if_setposition(1, 1, ^setpos_abs_left, ^setpos_abs_top, $component12);
+if_setsize(8, $int37, ^setsize_abs, ^setsize_abs, $component12);
+if_setposition(9, 1, ^setpos_abs_left, ^setpos_abs_top, $component13);
+if_setsize(max(1, calc($int44 - 16)), $int37, ^setsize_abs, ^setsize_abs, $component13);
+if_setposition(max(1, calc($int44 - 7)), 1, ^setpos_abs_left, ^setpos_abs_top, $component14);
+if_setsize(8, $int37, ^setsize_abs, ^setsize_abs, $component14);
+if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component5);
+if_setsize(calc($int44 + 2), calc($int37 + 2), ^setsize_abs, ^setsize_abs, $component5);
+if_setposition(calc($int45 + 1), 1, ^setpos_abs_left, ^setpos_abs_top, $component4);
+if_setsize($int46, $int37, ^setsize_abs, ^setsize_abs, $component4);
+if_sethide(false, $component9);
+if_setposition(calc(10 * $int26 + 1), 1, ^setpos_abs_left, ^setpos_abs_top, $component9);
+if_setsize($int42, $int37, ^setsize_abs, ^setsize_abs, $component9);
+def_int $int48 = calc($int29 + ($int37 + $int35));
+if_setposition($int27, $int48, ^setpos_abs_left, ^setpos_abs_top, $component10);
+if_setsize($int36, $int40, ^setsize_abs, ^setsize_abs, $component10);
+$int48 = calc($int48 + ($int40 + $int35));
+if_setposition($int27, $int48, ^setpos_abs_left, ^setpos_abs_top, $component11);
+if_setsize($int36, $int41, ^setsize_abs, ^setsize_abs, $component11);
+$int48 = calc($int48 + ($int41 + $int35));
+if_setposition($int27, $int48, ^setpos_abs_left, ^setpos_abs_top, $component15);
+if_setsize($int36, $int38, ^setsize_abs, ^setsize_abs, $component15);
+def_int $int49 = max(1, calc(($int36 - 2 * $int35) / 3));
+if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component16);
+if_setsize($int49, $int38, ^setsize_abs, ^setsize_abs, $component16);
+if_setposition(calc($int49 + $int35), 0, ^setpos_abs_left, ^setpos_abs_top, $component17);
+if_setsize($int49, $int38, ^setsize_abs, ^setsize_abs, $component17);
+if_setposition(calc(2 * ($int49 + $int35)), 0, ^setpos_abs_left, ^setpos_abs_top, $component18);
+if_setsize($int49, $int38, ^setsize_abs, ^setsize_abs, $component18);
+if_settextfont($graphic32, $component9);
+if_settextalign(^settextalign_left, ^settextalign_centre, 0, $component9);
+if_settextfont($graphic32, $component4);
+if_settextalign(^settextalign_left, ^settextalign_centre, 0, $component4);
+if_settextfont($graphic31, $component10);
+if_settextalign(^settextalign_left, ^settextalign_top, calc(14 * $int26), $component10);
+if_settextfont($graphic31, $component11);
+if_settextalign(^settextalign_left, ^settextalign_top, calc(14 * $int26), $component11);
+~tutorial_displayname_buttons($component2, $component3, $component4, $component5, $component6);
+~tutorial_displayname_suggestion_redraw($component16);
+~tutorial_displayname_suggestion_redraw($component17);
+~tutorial_displayname_suggestion_redraw($component18);
+if_setontimer("tutorial_displayname_draw($component0, $component1, $component2, $component3, $component4, $component5, $component6, $component7, $component8, $component9, $component10, $component11, $component12, $component13, $component14, $component15, $component16, $component17, $component18, $int21, $int22)", $component0);

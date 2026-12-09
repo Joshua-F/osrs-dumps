@@ -8,17 +8,19 @@ if (%worldmap_searching = 1 & cc_find($component, $int3) = true & .cc_find($comp
         if ($coord ! null) {
             sound_synth(interface_select1, 1, 0);
             worldmap_jumptodisplaycoord($coord);
-            ~worldmap_search_off($component);
+            if_runscript*(ifscript_1161442384, worldmap:search, -1)(2, %worldmap_search);
+            ~worldmap_search_off($component, 0);
         }
         ~keyboard_hide;
         return;
     }
     if ($key = ^key_escape) {
         sound_synth(interface_select1, 1, 0);
-        ~worldmap_search_off($component);
+        ~worldmap_search_off($component, 1);
         ~keyboard_hide;
         return;
     }
     %worldmap_search = ~add_to_inputstring(%worldmap_search, 4, $key, $char);
+    cc_setontimer("worldmap_search_gle_timer(calc(clientclock + 50), event_com, event_comsubid, %worldmap_search)");
     ~worldmap_search_update("", $component);
 }

@@ -1,0 +1,23 @@
+// 5075
+[proc,tutorial_hint_camera_zoom_mobile_visuals]
+def_component $dodger_top = tutorial_overlay:dodger_top;
+def_graphic $graphic = clickcircle_filled;
+def_int $int2 = 64;
+def_int $int3 = -80;
+def_int $int4 = -80;
+def_int $int5 = 0;
+cc_create($dodger_top, ^iftype_graphic, $int5);
+cc_setsize($int2, $int2, ^setsize_abs, ^setsize_abs);
+cc_setgraphic($graphic);
+~tutorial_hint_camera_zoom_mobile_visuals_setup_graphic($dodger_top, $int5, abs($int3), $int4);
+$int5 = calc($int5 + 1);
+cc_create($dodger_top, ^iftype_graphic, $int5);
+cc_setsize($int2, $int2, ^setsize_abs, ^setsize_abs);
+cc_setgraphic($graphic);
+~tutorial_hint_camera_zoom_mobile_visuals_setup_graphic($dodger_top, $int5, $int3, abs($int4));
+$int5 = calc($int5 + 1);
+cc_create($dodger_top, ^iftype_graphic, $int5);
+cc_setsize(1, 1, ^setsize_abs, ^setsize_abs);
+cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_setontimer("tutorial_hint_camera_zoom_mobile_check(event_com, event_comsubid)");
+$int5 = calc($int5 + 1);

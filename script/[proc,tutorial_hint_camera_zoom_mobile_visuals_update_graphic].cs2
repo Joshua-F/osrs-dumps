@@ -1,0 +1,18 @@
+// 5079
+[proc,tutorial_hint_camera_zoom_mobile_visuals_update_graphic](component $component, int $int1, int $int2, int $int3)
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
+if (cc_find($component, $int1) = true) {
+    $int4 = calc(clientclock / 50 % 2);
+    if ($int4 = 0) {
+        $int5 = scale(calc(clientclock % 50), 50, 255);
+    } else {
+        $int5 = 255;
+    }
+    cc_settrans($int5);
+    $int6 = scale(calc(100 - clientclock % 50), 100, $int2);
+    $int7 = scale(calc(100 - clientclock % 50), 100, $int3);
+    cc_setposition($int6, $int7, ^setpos_abs_centre, ^setpos_abs_centre);
+}

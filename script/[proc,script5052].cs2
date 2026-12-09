@@ -1,0 +1,23 @@
+// 5052
+[proc,script5052](enum $enum)
+if (~toplevel_is_mobile($enum) = false) {
+    return;
+}
+def_component $component = enum(component, component, $enum, toplevel_osrs_stretch:tli_listener);
+if (~script5050 = false) {
+    if_sethide(false, enum(component, component, $enum, toplevel_osm:hotkeys));
+    if_sethide(false, enum(component, component, $enum, toplevel_osrs_stretch:xp_drops));
+    if_sethide(false, enum(component, component, $enum, toplevel_osrs_stretch:popout));
+    if_sethide(false, orbs_osm:xp_drops);
+    if_sethide(false, orbs_osm_nomap:xp_drops);
+    if (cc_find($component, 5) = true) {
+        cc_setontimer(null);
+        cc_delete;
+    }
+} else {
+    if_sethide(true, enum(component, component, $enum, toplevel_osm:hotkeys));
+    if_sethide(true, enum(component, component, $enum, toplevel_osrs_stretch:xp_drops));
+    if_sethide(true, enum(component, component, $enum, toplevel_osrs_stretch:popout));
+    if_sethide(true, orbs_osm:xp_drops);
+    if_sethide(true, orbs_osm_nomap:xp_drops);
+}
